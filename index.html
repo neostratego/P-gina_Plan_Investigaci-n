@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Desacoplamiento ambiental frente al cambio estructural · América del Sur 2000–2022</title>
+<meta name="description" content="¿Innovación tecnológica o desindustrialización espuria? Divulgación interactiva del plan de investigación. FLACSO Ecuador." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root{
+  --bg-0:#1b1d20; --bg-1:#232629; --panel:#2a2e33; --panel-2:#31363c;
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+  --sky:#7cb2da; --sky-deep:#4a82ac; --cloud:#eaf0f3;
+  --grass:#6cb858; --grass-deep:#3a7e2f;
+  --amber:#dca63f; --rust:#c8654b; --plum:#9b8cc4;
+  --text:#eaedf0; --muted:#9aa3ab; --muted-2:#6e767e;
+  --maxw:1120px; --content:860px; --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+html.js .reveal{opacity:0; transform:translateY(18px)}
+html.js .reveal.in{opacity:1; transform:none; transition:opacity .8s var(--ease), transform .8s var(--ease)}
+body{
+  margin:0; color:var(--text);
+  font-family:'Inter',system-ui,sans-serif; font-weight:300; line-height:1.68;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-color:var(--bg-0);
+  background-image:
+    radial-gradient(1100px 520px at 50% -8%, rgba(124,178,218,.10) 0%, transparent 62%),
+    radial-gradient(900px 600px at 88% 12%, rgba(108,184,88,.06) 0%, transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0px, rgba(255,255,255,.012) 1px, transparent 1px, transparent 46px),
+    linear-gradient(180deg,#1d1f22 0%, #191b1e 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:var(--content); margin:0 auto; padding:0 28px}
+::selection{background:rgba(124,178,218,.28); color:#fff}
+
+/* ---------- HERO ---------- */
+header.hero{position:relative; overflow:hidden; padding:52px 0 30px; text-align:center}
+header.hero .wrap{max-width:var(--content)}
+.hero-band{display:flex; gap:6px; justify-content:center; align-items:flex-end;
+  height:132px; margin:0 auto 34px; max-width:580px; padding:0 10px}
+.hero-band span{display:block; border-radius:4px; flex:0 0 auto;
+  background:
+    linear-gradient(180deg, #6fa6cf 0%, #88b8d8 40%, #dfe9ee 47%, #e9eff2 52%, #7cbf5f 60%, #4f9a3d 80%, #357a2c 100%);
+  box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18);
+  border:1px solid rgba(0,0,0,.4); position:relative; transform-origin:bottom;
+  animation:grow .9s var(--ease) both;
+}
+.hero-band span::after{content:''; position:absolute; inset:0; border-radius:4px;
+  background:linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%)}
+@keyframes grow{from{transform:scaleY(.35); opacity:0}to{transform:scaleY(1); opacity:1}}
+.eyebrow{display:inline-flex; align-items:center; gap:14px; font-size:.7rem; letter-spacing:.34em;
+  text-transform:uppercase; color:var(--sky); font-weight:500; margin-bottom:22px}
+.eyebrow::before,.eyebrow::after{content:''; width:34px; height:1px; background:linear-gradient(90deg,transparent,var(--sky-deep),transparent)}
+header.hero h1{font-family:'Fraunces','Spectral',serif; font-weight:500; font-size:clamp(1.95rem,4.2vw,2.7rem);
+  line-height:1.14; margin:0 auto 16px; max-width:22ch; letter-spacing:-.018em; color:#f3f6f8}
+header.hero h1 .accent{font-style:italic; color:var(--grass); font-weight:400}
+header.hero .sub{font-size:clamp(1rem,2.1vw,1.16rem); color:#aeb7bf; max-width:100%; margin:0 auto;
+  font-style:italic; font-family:'Spectral',serif; font-weight:300}
+.affil{margin-top:26px; font-size:.8rem; color:var(--muted-2); letter-spacing:.05em}
+.affil b{color:var(--muted); font-weight:500}
+
+/* ---------- TABS ---------- */
+nav.tabs{position:sticky; top:0; z-index:50; background:rgba(25,27,30,.72);
+  backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line); transition:border-color .3s, box-shadow .3s; margin-top:14px}
+nav.tabs.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.34); border-bottom-color:var(--line-2)}
+nav.tabs .wrap{display:flex; gap:2px; flex-wrap:wrap; justify-content:center}
+.tab-btn{appearance:none; border:0; background:transparent; color:var(--muted);
+  font-family:'Inter',sans-serif; font-size:.9rem; font-weight:400; cursor:pointer;
+  padding:18px 24px; position:relative; transition:color .25s var(--ease); letter-spacing:.005em;
+  display:flex; align-items:center; gap:9px}
+.tab-btn .n{font-family:'Fraunces',serif; font-size:.86rem; font-weight:500; color:var(--sky-deep);
+  letter-spacing:.05em; transition:color .25s; font-feature-settings:"tnum"}
+.tab-btn:hover{color:var(--text)}
+.tab-btn:hover .n{color:var(--sky)}
+.tab-btn.active{color:#fff; font-weight:500}
+.tab-btn.active .n{color:var(--grass)}
+.tab-btn.active::after{content:''; position:absolute; left:20px; right:20px; bottom:-1px;
+  height:2px; background:linear-gradient(90deg,var(--sky),var(--grass)); border-radius:2px;
+  box-shadow:0 0 12px rgba(124,178,218,.5)}
+
+/* ---------- SECTIONS ---------- */
+main{padding:60px 0 100px}
+.tabpane{display:none}
+.tabpane.active{display:block}
+
+.sec-head{max-width:100%; margin:0 0 24px; position:relative}
+.sec-head .kicker{display:flex; align-items:center; gap:12px; font-size:.7rem; letter-spacing:.3em;
+  text-transform:uppercase; color:var(--grass); font-weight:600; margin-bottom:14px}
+.sec-head .kicker::before{content:''; width:26px; height:1px; background:var(--grass-deep)}
+.sec-head h2{font-family:'Fraunces','Spectral',serif; font-weight:500; font-size:clamp(1.5rem,3.4vw,2.1rem);
+  margin:0; letter-spacing:-.015em; line-height:1.2; color:#f1f4f6}
+.lead{font-size:clamp(1.04rem,2.05vw,1.16rem); color:#ccd4da; max-width:100%; margin:0 0 26px; font-weight:300; line-height:1.72}
+.lead b,p.body b{color:#fff; font-weight:600}
+p.body{max-width:100%; margin:0 0 20px; color:#bcc5cc; font-size:1rem; line-height:1.72}
+
+/* cards / panel motif */
+.card{position:relative; background:linear-gradient(165deg, #2c3035 0%, #262a2e 100%);
+  border:1px solid var(--line); border-radius:16px; padding:26px 28px 22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 44px rgba(0,0,0,.34); margin:0 0 24px;
+  transition:transform .5s var(--ease), border-color .4s, box-shadow .4s}
+.card::before{content:''; position:absolute; left:24px; right:24px; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(124,178,218,.4),rgba(108,184,88,.4),transparent); opacity:.7}
+.card:hover{transform:translateY(-3px); border-color:var(--line-2); box-shadow:0 24px 56px rgba(0,0,0,.42)}
+.card h3{font-family:'Fraunces','Spectral',serif; font-weight:500; font-size:1.3rem; margin:0 0 4px; color:#eef2f4; letter-spacing:-.01em}
+.card .cap{font-size:.86rem; color:var(--muted); margin:0 0 18px; max-width:100%}
+.fig-note{font-size:.79rem; color:var(--muted-2); margin-top:14px; text-align:center; font-style:italic; line-height:1.5}
+
+.controls{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; align-items:center}
+.controls .lab{font-size:.74rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted-2); margin-right:6px; font-weight:600}
+.seg{display:inline-flex; background:rgba(0,0,0,.22); border:1px solid var(--line); border-radius:10px; padding:4px}
+.seg button{appearance:none; border:0; background:transparent; color:var(--muted);
+  font-family:'Inter',sans-serif; font-size:.84rem; font-weight:400; padding:8px 16px; border-radius:7px; cursor:pointer; transition:.22s var(--ease)}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:linear-gradient(180deg,#5a90b8,#3f6e93); color:#fff; font-weight:500; box-shadow:0 3px 10px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.2)}
+.plot{width:100%}
+
+/* stat strip */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:0 0 26px; max-width:100%;
+  background:linear-gradient(165deg,#2c3035,#262a2e); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  box-shadow:0 18px 44px rgba(0,0,0,.3)} /* stats panel */
+.stat{padding:26px 18px; text-align:center; border-right:1px solid var(--line); position:relative}
+.stat:last-child{border-right:0}
+.stat .num{font-family:'Fraunces',serif; font-size:2.4rem; font-weight:600; line-height:1; letter-spacing:-.02em; font-feature-settings:"tnum"}
+.stat .num.g{color:var(--grass)} .stat .num.b{color:var(--sky)} .stat .num.a{color:var(--amber)}
+.stat .num span{font-size:1.1rem; opacity:.7}
+.stat .lbl{font-size:.78rem; color:var(--muted); margin-top:11px; line-height:1.45}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2n){border-right:0}.stat{border-bottom:1px solid var(--line)}}
+
+/* country cards (reserved) */
+.country-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(225px,1fr)); gap:14px; margin-top:6px}
+.cc{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; position:relative; overflow:hidden}
+.cc::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px}
+.cc.down::before{background:var(--grass)} .cc.up::before{background:var(--rust)}
+
+/* hypotheses */
+.hyp-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:100%; margin:0 0 26px}
+@media(max-width:720px){.hyp-grid{grid-template-columns:1fr}}
+.hyp{position:relative; border-radius:16px; padding:26px; border:1px solid var(--line); overflow:hidden;
+  transition:transform .5s var(--ease), box-shadow .4s}
+.hyp::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px}
+.hyp.one{background:linear-gradient(165deg,rgba(220,166,63,.12),rgba(220,166,63,.02)); border-color:rgba(220,166,63,.26)}
+.hyp.one::before{background:var(--amber)}
+.hyp.two{background:linear-gradient(165deg,rgba(108,184,88,.12),rgba(108,184,88,.02)); border-color:rgba(108,184,88,.26)}
+.hyp.two::before{background:var(--grass)}
+.hyp:hover{transform:translateY(-3px); box-shadow:0 20px 44px rgba(0,0,0,.36)}
+.hyp .h-tag{font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase}
+.hyp.one .h-tag{color:var(--amber)} .hyp.two .h-tag{color:var(--grass)}
+.hyp h3{font-family:'Fraunces','Spectral',serif; font-weight:500; font-size:1.32rem; margin:8px 0 12px; color:#eef2f4; letter-spacing:-.01em}
+.hyp p{font-size:.95rem; color:#bcc5cc; margin:0; line-height:1.65}
+.hyp .sign{margin-top:18px; font-family:'Spectral',serif; font-style:italic; font-size:1.02rem; color:#fff;
+  background:rgba(0,0,0,.26); border:1px solid var(--line); border-radius:10px; padding:11px 15px; display:block}
+.hyp .sign b.one{color:var(--amber); font-style:normal} .hyp .sign b.two{color:var(--grass); font-style:normal}
+
+.question{position:relative; max-width:100%; margin:0 0 26px;
+  background:linear-gradient(165deg,#2c3035,#262a2e); border:1px solid var(--line);
+  border-left:3px solid var(--sky); border-radius:16px; padding:28px 30px 24px;
+  box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.question::before{content:'C'; position:absolute; top:2px; left:18px; font-family:'Fraunces',serif;
+  font-size:5rem; color:rgba(124,178,218,.18); line-height:1}
+.question .q{font-family:'Spectral',serif; font-size:clamp(1.12rem,2.4vw,1.4rem); line-height:1.55;
+  font-style:italic; color:#f1f4f6; margin:0; position:relative}
+.picot{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.picot span{font-size:.78rem; background:rgba(0,0,0,.22); border:1px solid var(--line); padding:7px 13px; border-radius:8px; color:var(--muted); transition:.25s}
+.picot span:hover{border-color:var(--sky-deep); color:var(--text)}
+.picot span b{color:var(--sky); font-weight:700; font-family:'Fraunces',serif}
+
+/* ---------- EQUATION (Tab 3) ---------- */
+.eq-wrap{position:relative; background:
+    radial-gradient(700px 220px at 50% 0%, rgba(124,178,218,.08), transparent 70%),
+    linear-gradient(180deg,#2e3338,#24282c);
+  border:1px solid var(--line-2); border-radius:16px; padding:40px 30px 30px; margin:0 0 24px; max-width:100%;
+  box-shadow:0 26px 64px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05)}
+.eq-wrap::before,.eq-wrap::after{content:''; position:absolute; width:18px; height:18px; opacity:.5}
+.eq-wrap::before{top:14px; left:14px; border-top:1px solid var(--sky); border-left:1px solid var(--sky)}
+.eq-wrap::after{bottom:14px; right:14px; border-bottom:1px solid var(--grass); border-right:1px solid var(--grass)}
+.eq-hint{text-align:center; font-size:.74rem; text-transform:uppercase; letter-spacing:.18em; color:var(--muted-2); margin:0 auto 30px}
+.eq-hint b{color:var(--sky); font-weight:600}
+.equation{font-family:'Spectral',serif; font-size:clamp(1.15rem,3.3vw,1.95rem);
+  text-align:center; line-height:2.3; color:var(--cloud); letter-spacing:.01em}
+.term{position:relative; cursor:help; padding:3px 4px; border-radius:6px; transition:background .2s var(--ease), color .2s, box-shadow .2s;
+  border-bottom:2px dotted rgba(255,255,255,.25)}
+.term:hover,.term.active{background:rgba(124,178,218,.18); color:#fff; border-bottom-color:var(--sky); box-shadow:0 0 0 1px rgba(124,178,218,.3), 0 6px 18px rgba(0,0,0,.3)}
+.term.dep{border-bottom-color:rgba(108,184,88,.5)}
+.term.dep:hover,.term.dep.active{background:rgba(108,184,88,.2); border-bottom-color:var(--grass); box-shadow:0 0 0 1px rgba(108,184,88,.3),0 6px 18px rgba(0,0,0,.3)}
+.term.coef{border-bottom-color:rgba(220,166,63,.5)}
+.term.coef:hover,.term.coef.active{background:rgba(220,166,63,.2); border-bottom-color:var(--amber); box-shadow:0 0 0 1px rgba(220,166,63,.3),0 6px 18px rgba(0,0,0,.3)}
+.term sub{font-size:.58em} .term sup{font-size:.58em}
+.eq-op{color:var(--muted-2); margin:0 3px}
+/* tooltip */
+#eqtip{position:fixed; z-index:200; max-width:360px; background:rgba(24,26,29,.97);
+  backdrop-filter:blur(8px); border:1px solid var(--line-2); border-radius:13px; padding:17px 19px;
+  box-shadow:0 22px 54px rgba(0,0,0,.6); font-family:'Inter',sans-serif; font-size:.88rem; line-height:1.58;
+  opacity:0; pointer-events:none; transform:translateY(8px) scale(.98); transition:opacity .2s var(--ease), transform .2s var(--ease)}
+#eqtip.show{opacity:1; transform:translateY(0) scale(1)}
+#eqtip .t-name{font-family:'Fraunces','Spectral',serif; font-size:1.08rem; color:#fff; margin-bottom:4px; letter-spacing:-.01em}
+#eqtip .t-role{font-size:.68rem; text-transform:uppercase; letter-spacing:.14em; margin-bottom:9px; font-weight:600}
+#eqtip .t-role.dep{color:var(--grass)} #eqtip .t-role.coef{color:var(--amber)}
+#eqtip .t-role.reg{color:var(--sky)} #eqtip .t-role.fe{color:var(--muted)}
+#eqtip p{margin:0; color:#c4ccd2}
+.term-legend{display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:28px; font-size:.76rem; color:var(--muted)}
+.term-legend span{display:inline-flex; align-items:center}
+.term-legend i{width:11px; height:11px; border-radius:3px; display:inline-block; margin-right:7px}
+
+.method-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:100%; margin:4px 0 0}
+@media(max-width:560px){.method-grid{grid-template-columns:1fr}}
+.mblock{position:relative; background:linear-gradient(165deg,#2c3035,#262a2e); border:1px solid var(--line); border-radius:14px; padding:20px;
+  transition:transform .5s var(--ease), border-color .4s}
+.mblock:hover{transform:translateY(-3px); border-color:var(--line-2)}
+.mblock .mh{font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--sky); font-weight:600; margin-bottom:10px}
+.mblock h4{font-family:'Fraunces','Spectral',serif; font-weight:500; margin:0 0 9px; font-size:1.1rem; color:#eef2f4}
+.mblock p{font-size:.87rem; color:#b4bdc4; margin:0; line-height:1.6}
+.ctrl-list{max-width:100%; margin:0; list-style:none; padding:0; counter-reset:ctrl}
+.ctrl-list li{position:relative; background:linear-gradient(165deg,#2a2e33,#252a2e); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px 16px 56px; margin-bottom:10px; font-size:.9rem; color:#bcc5cc; line-height:1.6; transition:border-color .35s, transform .4s var(--ease)}
+.ctrl-list li::before{counter-increment:ctrl; content:counter(ctrl); position:absolute; left:16px; top:15px;
+  width:26px; height:26px; border-radius:50%; background:rgba(124,178,218,.14); color:var(--sky);
+  font-family:'Fraunces',serif; font-weight:600; font-size:.85rem; display:flex; align-items:center; justify-content:center; border:1px solid rgba(124,178,218,.25)}
+.ctrl-list li:hover{border-color:var(--line-2); transform:translateX(3px)}
+.ctrl-list li b{color:#fff; font-weight:600}
+
+footer{border-top:1px solid var(--line); padding:40px 0 56px; text-align:center; color:var(--muted-2); font-size:.81rem; line-height:1.8; margin-top:30px}
+footer b{color:var(--muted); font-weight:500}
+.divider{height:1px; background:linear-gradient(90deg,transparent,var(--line-2),transparent); max-width:100%; margin:34px 0}
+a{color:var(--sky); text-decoration:none} a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important; transition-duration:.001ms!important}
+  html.js .reveal{opacity:1; transform:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Desacoplamiento ambiental frente al <span class="accent">cambio estructural</span> en América del Sur</h1>
+    <p class="sub">¿Innovación tecnológica o desindustrialización espuria? · Un panel de 9 países, 2000–2022.</p>
+    <div class="affil">Plan de investigación · Postulante <b>Eduardo Benítez</b> · FLACSO Ecuador, Maestría en Economía del Desarrollo · Quito, junio de 2026</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="t1"><span class="n">01</span>Planteamiento del problema</button>
+    <button class="tab-btn" data-tab="t2"><span class="n">02</span>Pregunta e hipótesis</button>
+    <button class="tab-btn" data-tab="t3"><span class="n">03</span>Metodología</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============ TAB 1 ============ -->
+<section class="tabpane active" id="t1">
+  <div class="sec-head">
+    <div class="kicker">El enigma</div>
+    <h2>La región contamina menos por unidad producida. ¿Es una buena noticia?</h2>
+  </div>
+  <p class="lead">Durante dos décadas, la <b>intensidad de carbono</b> de la manufactura sudamericana —los kilogramos de CO₂ emitidos por cada dólar de valor agregado— ha caído de forma sostenida. Leída en soledad, la tendencia sugiere un crecimiento más limpio. Pero el mismo período esconde dos señales incómodas.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num g">8<span style="font-size:1.1rem">/9</span></div><div class="lbl">países redujeron su intensidad de carbono</div></div>
+    <div class="stat"><div class="num a">8<span style="font-size:1.1rem">/9</span></div><div class="lbl">perdieron participación manufacturera (VAM/PIB)</div></div>
+    <div class="stat"><div class="num a">8<span style="font-size:1.1rem">/9</span></div><div class="lbl">retrocedieron en complejidad económica (ECI)</div></div>
+    <div class="stat"><div class="num b">−63%</div><div class="lbl">caída de intensidad en Colombia, la mayor del panel</div></div>
+  </div>
+
+  <p class="body">La participación del valor agregado manufacturero en el PIB cayó en ocho de los nueve países —con los descensos más marcados en <b>Ecuador</b> y <b>Chile</b>—, un patrón coherente con la tesis de la <b>desindustrialización prematura</b>. Y la complejidad económica se deterioró también en ocho casos, en el marco de una reprimarización exportadora asociada al superciclo de las materias primas. El caso ecuatoriano es ilustrativo: perdió cerca de la mitad de su manufactura, pero su intensidad de carbono apenas varió, lo que sugiere una sustitución hacia la extracción de hidrocarburos antes que hacia servicios de baja emisión.</p>
+
+  <div class="card">
+    <h3>Trayectorias de intensidad de carbono y cambio estructural</h3>
+    <p class="cap">Selecciona la variable. Cada línea es un país; haz clic en la leyenda para aislar o comparar.</p>
+    <div class="controls">
+      <span class="lab">Variable:</span>
+      <div class="seg" id="lineSeg">
+        <button class="on" data-v="y">Intensidad CO₂</button>
+        <button data-v="x1">Manufactura / PIB (%)</button>
+        <button data-v="x2">Complejidad (ECI)</button>
+      </div>
+    </div>
+    <div id="lineChart" class="plot" style="height:460px"></div>
+    <div class="fig-note">Fuente: elaboración propia con datos de CEPALSTAT y The Atlas of Economic Complexity. Panel balanceado, 9 países, 2000–2022.</div>
+  </div>
+
+  <div class="card">
+    <h3>Mapa de calor — la caída es casi universal</h3>
+    <p class="cap">Intensidad de CO₂ indexada a 2000 = 100. El verde marca mejora ambiental; el rojo, deterioro.</p>
+    <div id="heatChart" class="plot" style="height:430px"></div>
+    <div class="fig-note">Un patrón regional sincrónico sugiere un motor común —el ciclo de las materias primas— más que decisiones tecnológicas independientes.</div>
+  </div>
+
+  <div class="divider"></div>
+  <p class="body">La literatura ofrece dos lecturas contrapuestas. La <b>Curva Ambiental de Kuznets</b> atribuye la caída a la innovación y al cambio técnico. La tradición <b>estructuralista</b> sugiere que puede tratarse de un mero <b>efecto composición</b>: si la economía abandona la manufactura intensiva en emisiones sin sustituirla por sectores más sofisticados, la intensidad agregada baja sin que exista progreso tecnológico. Distinguir empíricamente ambos escenarios es el problema que motiva esta investigación.</p>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="tabpane" id="t2">
+  <div class="sec-head">
+    <div class="kicker">El núcleo</div>
+    <h2>Una pregunta, dos explicaciones rivales</h2>
+  </div>
+
+  <div class="question">
+    <p class="q">¿En qué medida la reducción de la intensidad de carbono manufacturera observada en América del Sur durante 2000–2022 responde a ganancias de complejidad e innovación tecnológica, frente a un efecto composición derivado de la desindustrialización prematura?</p>
+    <div class="picot">
+      <span><b>O</b> · intensidad de CO₂ manufacturera</span>
+      <span><b>P</b> · 9 países de América del Sur</span>
+      <span><b>T</b> · 2000–2022</span>
+      <span><b>I</b> · complejidad / innovación</span>
+      <span><b>C</b> · efecto composición</span>
+    </div>
+  </div>
+
+  <p class="lead">Las dos hipótesis compiten por explicar el mismo hecho. La clave está en el <b>signo de un coeficiente</b>: el modelo econométrico actúa como árbitro entre ellas.</p>
+
+  <div class="hyp-grid">
+    <div class="hyp one">
+      <div class="h-tag">H1 · Desindustrialización espuria</div>
+      <h3>La región se vacía de industria</h3>
+      <p>La caída de la intensidad refleja un efecto composición: la economía abandona la manufactura sin sustituirla por sectores sofisticados. La mejora ambiental sería un espejismo estadístico, no progreso técnico.</p>
+      <div class="sign">El coeficiente de la manufactura es <b class="one">positivo</b> y dominante</div>
+    </div>
+    <div class="hyp two">
+      <div class="h-tag">H2 · Innovación tecnológica</div>
+      <h3>La región se sofistica</h3>
+      <p>La caída se explica por ganancias de complejidad económica. La sofisticación productiva —y no el retroceso industrial— impulsa el desacoplamiento. Sería un desacoplamiento virtuoso, genuino.</p>
+      <div class="sign">El coeficiente de la complejidad es <b class="two">negativo</b> y dominante</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Mapa de hipótesis — ¿dónde cae cada país?</h3>
+    <p class="cap">Eje X: cambio en participación manufacturera (test de H1). Eje Y: cambio en complejidad (test de H2). El tamaño de la burbuja es proporcional a la magnitud del cambio en intensidad de CO₂.</p>
+    <div id="hypChart" class="plot" style="height:560px"></div>
+    <div class="fig-note">La mayoría de los países se ubica en el cuadrante de primarización (abajo-izquierda): pierden industria y complejidad a la vez — evidencia preliminar a favor de H1, que el modelo formaliza.</div>
+  </div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="tabpane" id="t3">
+  <div class="sec-head">
+    <div class="kicker">El árbitro</div>
+    <h2>El modelo econométrico, término a término</h2>
+  </div>
+  <p class="lead">Para separar el efecto composición del efecto técnica se estima un modelo de <b>efectos fijos bidireccionales (TWFE)</b> con tendencias específicas por país y errores estándar de Driscoll-Kraay. Pasa el ratón (o toca) sobre cada elemento de la ecuación para ver qué representa.</p>
+
+  <div class="eq-wrap">
+    <p class="eq-hint">Modelo log-lineal de panel · <b>pasa el cursor sobre cada término</b></p>
+    <div class="equation" id="equation">
+      <span class="term dep" data-k="dep">ln<span class="paren">(</span>O<sub>it</sub><span class="paren">)</span></span>
+      <span class="eq-op">=</span>
+      <span class="term coef" data-k="b0">β<sub>0</sub></span>
+      <span class="eq-op">+</span>
+      <span class="term coef" data-k="b1">β<sub>1</sub></span>
+      <span class="term" data-k="x1">ln<span class="paren">(</span>VAM%<sub>i,t−1</sub><span class="paren">)</span></span>
+      <span class="eq-op">+</span>
+      <span class="term coef" data-k="b2">β<sub>2</sub></span>
+      <span class="term" data-k="x2">ECI<sub>i,t−1</sub></span>
+      <span class="eq-op">+</span>
+      <span class="term coef" data-k="g">γ′</span>
+      <span class="term" data-k="X">X<sub>i,t−1</sub></span>
+      <span class="eq-op">+</span>
+      <span class="term" data-k="a">α<sub>i</sub></span>
+      <span class="eq-op">+</span>
+      <span class="term" data-k="l">λ<sub>t</sub></span>
+      <span class="eq-op">+</span>
+      <span class="term" data-k="d">δ<sub>i</sub>·t</span>
+      <span class="eq-op">+</span>
+      <span class="term" data-k="e">ε<sub>it</sub></span>
+    </div>
+    <div class="term-legend">
+      <span><i style="background:var(--grass)"></i>Variable dependiente</span>
+      <span><i style="background:var(--amber)"></i>Coeficientes a estimar</span>
+      <span><i style="background:var(--sky)"></i>Regresores de interés y controles</span>
+      <span><i style="background:var(--muted)"></i>Efectos fijos y error</span>
+    </div>
+  </div>
+  <p class="fig-note">El veredicto está en β₁ y β₂: si β₁ &gt; 0 y domina, gana H1 (desindustrialización espuria); si β₂ &lt; 0 y domina, gana H2 (innovación tecnológica).</p>
+
+  <div id="eqtip">
+    <div class="t-name"></div><div class="t-role"></div><p></p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-head" style="margin:0 0 16px"><h2 style="font-size:1.5rem">Diseño empírico</h2></div>
+  <div class="method-grid">
+    <div class="mblock"><div class="mh">Datos</div><h4>Panel balanceado</h4><p>9 países de América del Sur × 23 años = 207 observaciones. Se excluye a Venezuela por la interrupción estructural de sus series tras 2015.</p></div>
+    <div class="mblock"><div class="mh">Ventana</div><h4>2000–2022</h4><p>Abarca un ciclo completo de auge y reversión de los precios de las materias primas y la reestructuración pospandemia, central al mecanismo en estudio.</p></div>
+    <div class="mblock"><div class="mh">Identificación</div><h4>Rezagos + tendencias</h4><p>Todos los regresores entran rezagados un período para mitigar la simultaneidad, bajo exogeneidad estricta condicional a los efectos fijos.</p></div>
+    <div class="mblock"><div class="mh">Robustez</div><h4>Driscoll-Kraay</h4><p>Errores estándar robustos a heterocedasticidad, autocorrelación y dependencia espacial entre economías que comparten el ciclo de commodities.</p></div>
+  </div>
+
+  <div class="sec-head" style="margin:36px 0 16px"><h2 style="font-size:1.5rem">Los cinco controles del vector X</h2></div>
+  <ul class="ctrl-list">
+    <li><b>Formación bruta de capital fijo</b> (maquinaria vs. construcción, % del PIB) — captura el componente técnico: solo la inversión en bienes de capital incorpora tecnología más limpia. Es la principal objeción a la identificación.</li>
+    <li><b>PIB per cápita y su término cuadrático</b> — recogen la no linealidad postulada por la Curva Ambiental de Kuznets.</li>
+    <li><b>Apertura comercial</b> (exportaciones + importaciones / PIB) — controla el canal de la hipótesis de refugios de contaminación.</li>
+    <li><b>Inversión extranjera directa</b> (% del PIB) — segundo canal de la relocalización de industrias contaminantes.</li>
+    <li><b>Participación de combustibles fósiles</b> en la oferta energética — aísla el efecto de la matriz energética del de la estructura productiva.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Desacoplamiento ambiental frente al cambio estructural en América Latina, 2000–2022</b><br>
+    Plan de investigación · Eduardo Benítez · FLACSO Ecuador, Maestría en Economía del Desarrollo · Junio de 2026<br>
+    <span style="color:var(--muted-2)">Datos: CEPALSTAT · The Atlas of Economic Complexity (Hausmann et al. 2014) · Banco Mundial</span>
+  </div>
+</footer>
+
+<script id="paneldata" type="application/json">{"years":[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"panel":{"ARG":{"name":"Argentina","y":[0.286,0.304,0.331,0.317,0.298,0.284,0.281,0.249,0.236,0.216,0.211,0.213,0.204,0.221,0.237,0.237,0.226,0.215,0.246,0.259,0.273,0.203,0.244],"x1":[14.0,13.66,17.27,19.09,18.94,18.34,17.88,17.05,16.54,15.58,15.84,15.85,15.22,15.01,14.77,14.18,13.49,12.84,14.06,13.54,14.59,15.56,16.3],"x2":[0.662,0.607,0.577,0.551,0.538,0.584,0.553,0.532,0.575,0.482,0.453,0.427,0.417,0.411,0.413,0.367,0.179,0.175,0.068,0.063,0.022,-0.108,-0.011]},"BOL":{"name":"Bolivia (Estado Plurinacional de)","y":[0.471,0.534,0.602,0.502,0.53,0.495,0.489,0.619,0.553,0.535,0.533,0.575,0.594,0.631,0.628,0.61,0.574,0.55,0.516,0.515,0.471,0.508,0.517],"x1":[13.24,13.34,13.04,12.78,12.51,11.63,11.33,11.41,11.17,11.62,11.27,10.34,10.21,9.93,9.74,10.19,10.98,10.49,10.34,10.49,10.96,10.73,10.29],"x2":[-0.779,-0.82,-1.086,-0.856,-1.131,-1.096,-1.207,-1.268,-1.164,-1.345,-1.276,-1.203,-0.916,-1.285,-1.342,-1.306,-1.318,-1.367,-1.464,-1.295,-1.203,-1.38,-1.357]},"BRA":{"name":"Brasil","y":[0.48,0.465,0.471,0.452,0.426,0.405,0.4,0.416,0.402,0.404,0.429,0.458,0.453,0.434,0.44,0.461,0.441,0.466,0.444,0.43,0.422,0.46,0.465],"x1":[13.13,13.09,12.36,14.45,15.1,14.74,14.11,14.15,13.96,13.06,12.72,11.78,10.68,10.48,10.34,10.52,10.79,10.72,10.53,10.33,10.69,11.9,13.07],"x2":[0.905,0.805,0.843,0.805,0.741,0.75,0.75,0.723,0.691,0.672,0.762,0.71,0.669,0.693,0.642,0.653,0.647,0.605,0.532,0.481,0.384,0.358,0.432]},"CHL":{"name":"Chile","y":[0.36,0.414,0.349,0.392,0.358,0.328,0.366,0.343,0.337,0.292,0.287,0.296,0.247,0.291,0.317,0.291,0.291,0.245,0.217,0.236,0.218,0.205,0.278],"x1":[15.19,15.94,15.78,15.19,14.22,12.82,11.68,10.64,9.97,10.26,9.89,9.91,9.83,9.99,9.92,10.4,9.71,9.16,9.6,8.97,9.0,8.53,9.47],"x2":[0.191,0.12,0.03,0.181,0.083,0.048,0.074,-0.058,0.07,0.004,-0.049,0.03,0.075,0.062,0.007,-0.066,-0.147,-0.062,-0.079,-0.059,-0.16,-0.198,-0.163]},"COL":{"name":"Colombia","y":[0.702,0.685,0.678,0.574,0.523,0.517,0.391,0.358,0.406,0.37,0.357,0.437,0.332,0.439,0.412,0.353,0.351,0.366,0.361,0.327,0.342,0.34,0.259],"x1":[15.76,15.99,15.88,16.11,16.31,15.99,15.98,16.15,15.37,14.78,13.97,13.22,13.09,12.66,12.27,12.4,12.3,11.41,11.15,10.93,10.73,11.2,11.25],"x2":[0.317,0.364,0.324,0.305,0.238,0.245,0.268,0.193,0.254,0.331,0.294,0.252,0.287,0.295,0.274,0.269,0.228,0.264,0.195,0.14,0.151,0.109,0.142]},"ECU":{"name":"Ecuador","y":[0.281,0.272,0.29,0.288,0.314,0.323,0.308,0.247,0.251,0.276,0.312,0.276,0.287,0.315,0.33,0.294,0.225,0.219,0.261,0.269,0.272,0.273,0.265],"x1":[23.94,20.43,18.88,17.32,15.92,14.7,14.05,14.12,13.69,14.31,13.42,12.85,12.6,12.26,13.14,14.3,14.59,13.93,13.37,12.68,12.94,13.15,12.94],"x2":[-0.788,-0.702,-0.881,-0.859,-0.802,-0.768,-0.632,-0.717,-0.832,-0.831,-0.565,-0.799,-0.732,-0.763,-0.907,-0.796,-0.952,-0.99,-1.011,-1.068,-1.191,-1.128,-1.07]},"PER":{"name":"Perú","y":[0.506,0.45,0.454,0.405,0.436,0.42,0.356,0.394,0.34,0.357,0.28,0.281,0.262,0.285,0.286,0.296,0.262,0.264,0.259,0.266,0.234,0.261,0.314],"x1":[15.21,15.58,15.5,15.4,16.37,16.55,16.47,16.52,16.3,15.29,15.56,15.09,15.16,14.83,13.96,13.79,13.34,12.97,13.17,12.85,12.25,12.07,12.45],"x2":[-0.304,-0.209,-0.482,-0.442,-0.497,-0.448,-0.547,-0.618,-0.491,-0.539,-0.527,-0.525,-0.486,-0.485,-0.47,-0.556,-0.707,-0.642,-0.684,-0.68,-0.73,-0.714,-0.715]},"PRY":{"name":"Paraguay","y":[0.052,0.049,0.049,0.033,0.04,0.044,0.032,0.019,0.019,0.027,0.028,0.025,0.043,0.019,0.027,0.047,0.026,0.023,0.028,0.024,0.022,0.03,0.032],"x1":[28.74,28.98,23.13,23.08,22.44,21.7,21.73,20.78,20.34,19.79,18.55,18.39,18.52,18.32,18.77,19.42,19.06,19.45,18.99,18.8,18.7,19.19,19.5],"x2":[-1.103,-1.004,-1.155,-1.143,-1.035,-0.868,-0.828,-0.836,-0.76,-0.866,-0.814,-0.795,-0.631,-0.619,-0.683,-0.607,-0.78,-0.609,-0.67,-0.698,-0.619,-0.565,-0.574]},"URY":{"name":"Uruguay","y":[0.163,0.156,0.147,0.147,0.142,0.128,0.115,0.116,0.116,0.102,0.089,0.099,0.103,0.106,0.119,0.113,0.125,0.121,0.121,0.119,0.126,0.135,0.137],"x1":[12.52,12.67,13.08,14.87,14.9,14.85,14.54,13.74,14.95,14.82,13.53,12.41,11.55,10.42,10.94,11.62,10.99,10.27,11.08,10.58,9.68,10.23,10.08],"x2":[0.262,0.314,0.254,0.22,0.154,0.397,0.233,0.164,0.276,0.264,0.206,0.198,0.169,0.179,0.237,0.291,0.217,0.186,-0.026,-0.086,-0.164,-0.049,-0.049]}},"summary":[{"iso":"ARG","name":"Argentina","dY":-14.7,"dX1":16.4,"dX2":-0.673,"y0":0.286,"y1":0.244,"x10":14.0,"x11":16.3,"x20":0.662,"x21":-0.011},{"iso":"BOL","name":"Bolivia (Estado Plurinacional de)","dY":9.8,"dX1":-22.3,"dX2":-0.578,"y0":0.471,"y1":0.517,"x10":13.24,"x11":10.29,"x20":-0.779,"x21":-1.357},{"iso":"BRA","name":"Brasil","dY":-3.1,"dX1":-0.5,"dX2":-0.473,"y0":0.48,"y1":0.465,"x10":13.13,"x11":13.07,"x20":0.905,"x21":0.432},{"iso":"CHL","name":"Chile","dY":-22.8,"dX1":-37.7,"dX2":-0.354,"y0":0.36,"y1":0.278,"x10":15.19,"x11":9.47,"x20":0.191,"x21":-0.163},{"iso":"COL","name":"Colombia","dY":-63.1,"dX1":-28.6,"dX2":-0.175,"y0":0.702,"y1":0.259,"x10":15.76,"x11":11.25,"x20":0.317,"x21":0.142},{"iso":"ECU","name":"Ecuador","dY":-5.7,"dX1":-45.9,"dX2":-0.282,"y0":0.281,"y1":0.265,"x10":23.94,"x11":12.94,"x20":-0.788,"x21":-1.07},{"iso":"PER","name":"Perú","dY":-37.9,"dX1":-18.1,"dX2":-0.411,"y0":0.506,"y1":0.314,"x10":15.21,"x11":12.45,"x20":-0.304,"x21":-0.715},{"iso":"PRY","name":"Paraguay","dY":-38.5,"dX1":-32.2,"dX2":0.529,"y0":0.052,"y1":0.032,"x10":28.74,"x11":19.5,"x20":-1.103,"x21":-0.574},{"iso":"URY","name":"Uruguay","dY":-16.0,"dX1":-19.5,"dX2":-0.311,"y0":0.163,"y1":0.137,"x10":12.52,"x11":10.08,"x20":0.262,"x21":-0.049}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('paneldata').textContent);
+const ISO = ["ARG","BOL","BRA","CHL","COL","ECU","PER","PRY","URY"];
+const SHORT = {ARG:"Argentina",BOL:"Bolivia",BRA:"Brasil",CHL:"Chile",COL:"Colombia",ECU:"Ecuador",PER:"Perú",PRY:"Paraguay",URY:"Uruguay"};
+const COLORS = {ARG:"#74acd6",BOL:"#c5634a",BRA:"#5fae4d",CHL:"#d8a23a",COL:"#9b8cc4",ECU:"#4fb3a6",PER:"#e08aa8",PRY:"#8fb56b",URY:"#c0c0c0"};
+
+/* layout helpers */
+const FONT={family:'Inter, sans-serif', color:'#aeb6bd', size:12};
+const baseLayout=(extra={})=>Object.assign({
+  paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
+  font:FONT, margin:{l:60,r:24,t:14,b:48},
+  xaxis:{gridcolor:'rgba(255,255,255,.06)', zeroline:false, linecolor:'rgba(255,255,255,.15)', tickfont:{size:11}},
+  yaxis:{gridcolor:'rgba(255,255,255,.06)', zeroline:false, linecolor:'rgba(255,255,255,.15)', tickfont:{size:11}},
+  hoverlabel:{bgcolor:'#1c1e22', bordercolor:'rgba(255,255,255,.15)', font:{family:'Inter',color:'#e8ecef'}},
+  legend:{orientation:'h', y:-.16, font:{size:11}, bgcolor:'rgba(0,0,0,0)'}
+},extra);
+const CONFIG={displayModeBar:false, displaylogo:false, responsive:true,
+  modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d','toggleSpikelines']};
+
+/* ---- LINE CHART ---- */
+const VARMETA={
+  y:{title:'kg CO₂ / US$ de valor agregado manuf.', fmt:'.3f'},
+  x1:{title:'Valor agregado manuf. / PIB (%)', fmt:'.1f'},
+  x2:{title:'Índice de Complejidad Económica (ECI)', fmt:'.2f'}
+};
+function drawLine(v){
+  const traces=ISO.map(iso=>({
+    x:DATA.years, y:DATA.panel[iso][v], name:SHORT[iso], mode:'lines',
+    line:{color:COLORS[iso], width:2.6, shape:'spline'},
+    hovertemplate:'<b>'+SHORT[iso]+'</b>  %{x}<br>'+VARMETA[v].title.split('(')[0]+': %{y:'+VARMETA[v].fmt+'}<extra></extra>'
+  }));
+  const lay=baseLayout({yaxis:{gridcolor:'rgba(255,255,255,.06)',zeroline:false,linecolor:'rgba(255,255,255,.15)',
+    title:{text:VARMETA[v].title,font:{size:12,color:'#98a1a9'}},tickfont:{size:11}}});
+  Plotly.react('lineChart',traces,lay,CONFIG);
+}
+document.querySelectorAll('#lineSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#lineSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); drawLine(b.dataset.v);
+}));
+
+/* ---- HEATMAP (index 2000=100) ---- */
+function drawHeat(){
+  const order=[...DATA.summary].sort((a,b)=>a.dY-b.dY).map(s=>s.iso);
+  const z=order.map(iso=>{const base=DATA.panel[iso].y[0]; return DATA.panel[iso].y.map(v=>+(v/base*100).toFixed(1));});
+  const trace={z, x:DATA.years, y:order.map(i=>SHORT[i]), type:'heatmap', xgap:1.5, ygap:1.5,
+    colorscale:[[0,'#2e7d32'],[0.35,'#7cb87f'],[0.5,'#e9eff2'],[0.65,'#e0a44a'],[1,'#b5402b']],
+    zmid:100, zmin:40, zmax:160, colorbar:{title:{text:'Índice<br>(2000=100)',font:{size:10,color:'#98a1a9'}},
+      tickfont:{size:10,color:'#98a1a9'}, thickness:12, len:.85, outlinewidth:0},
+    hovertemplate:'<b>%{y}</b>  %{x}<br>Intensidad: %{z} (base 2000=100)<extra></extra>'};
+  Plotly.react('heatChart',[trace],baseLayout({margin:{l:90,r:24,t:14,b:48},
+    yaxis:{tickfont:{size:11},gridcolor:'rgba(0,0,0,0)'},xaxis:{tickfont:{size:11},gridcolor:'rgba(0,0,0,0)'}}),CONFIG);
+}
+
+/* ---- HYPOTHESIS MAP ---- */
+function drawHyp(){
+  const S=DATA.summary;
+  const sizes=S.map(s=>12+Math.abs(s.dY)*0.55);
+  const cols=S.map(s=>s.dY<=0?'#5fae4d':'#c5634a');
+  const trace={
+    x:S.map(s=>s.dX1), y:S.map(s=>s.dX2),
+    mode:'markers+text', text:S.map(s=>s.iso), textposition:'middle center',
+    textfont:{color:'#fff',family:'Inter',size:10,weight:600},
+    marker:{size:sizes, color:cols, opacity:.82, line:{color:'rgba(255,255,255,.65)',width:1.6}},
+    customdata:S.map(s=>[SHORT[s.iso],s.dY,s.dX2]),
+    hovertemplate:'<b>%{customdata[0]}</b><br>Δ Manufactura/PIB: %{x:+.1f}%<br>Δ ECI: %{customdata[2]:+.2f}<br>Δ Intensidad CO₂: %{customdata[1]:+.1f}%<extra></extra>',
+    showlegend:false
+  };
+  const xs=S.map(s=>s.dX1), ys=S.map(s=>s.dX2);
+  const xmin=Math.min(...xs)-8, xmax=Math.max(...xs)+8, ymin=Math.min(...ys)-.12, ymax=Math.max(...ys)+.12;
+  const shapes=[
+    {type:'rect',x0:0,x1:xmax,y0:0,y1:ymax,fillcolor:'rgba(95,174,77,.07)',line:{width:0},layer:'below'},
+    {type:'rect',x0:xmin,x1:0,y0:0,y1:ymax,fillcolor:'rgba(216,162,58,.07)',line:{width:0},layer:'below'},
+    {type:'rect',x0:xmin,x1:0,y0:ymin,y1:0,fillcolor:'rgba(197,99,74,.08)',line:{width:0},layer:'below'},
+    {type:'rect',x0:0,x1:xmax,y0:ymin,y1:0,fillcolor:'rgba(255,255,255,.03)',line:{width:0},layer:'below'},
+    {type:'line',x0:0,x1:0,y0:ymin,y1:ymax,line:{color:'rgba(255,255,255,.25)',width:1}},
+    {type:'line',x0:xmin,x1:xmax,y0:0,y1:0,line:{color:'rgba(255,255,255,.25)',width:1}}
+  ];
+  const ann=[
+    {x:xmax,y:ymax,xanchor:'right',yanchor:'top',text:'<b>Ideal</b><br>industria + sofisticación',font:{color:'#5fae4d',size:11},showarrow:false,align:'right'},
+    {x:xmin,y:ymax,xanchor:'left',yanchor:'top',text:'<b>H2 plausible</b><br>desindustrializa con innovación',font:{color:'#d8a23a',size:11},showarrow:false,align:'left'},
+    {x:xmin,y:ymin,xanchor:'left',yanchor:'bottom',text:'<b>H1 dominante</b><br>primarización completa',font:{color:'#c5634a',size:11},showarrow:false,align:'left'},
+    {x:xmax,y:ymin,xanchor:'right',yanchor:'bottom',text:'<b>Atípico</b><br>reindustrialización primarizada',font:{color:'#98a1a9',size:11},showarrow:false,align:'right'}
+  ];
+  const lay=baseLayout({shapes,annotations:ann,margin:{l:64,r:24,t:14,b:60},
+    xaxis:{title:{text:'← desindustrialización    Δ Manufactura/PIB (%)    industrialización →',font:{size:12,color:'#98a1a9'}},
+      gridcolor:'rgba(255,255,255,.05)',zeroline:false,linecolor:'rgba(255,255,255,.15)',range:[xmin,xmax],tickfont:{size:11}},
+    yaxis:{title:{text:'← primarización    Δ Complejidad (ECI)    sofisticación →',font:{size:12,color:'#98a1a9'}},
+      gridcolor:'rgba(255,255,255,.05)',zeroline:false,linecolor:'rgba(255,255,255,.15)',range:[ymin,ymax],tickfont:{size:11}}});
+  Plotly.react('hypChart',[trace],lay,CONFIG);
+}
+
+/* ---- EQUATION TOOLTIPS ---- */
+const TIPS={
+  dep:{name:'ln(Oᵢₜ) — variable dependiente', role:'dep', label:'Lo que queremos explicar',
+    text:'Intensidad de carbono: kilogramos de CO₂ por dólar de valor agregado manufacturero (a precios constantes de 2015), en logaritmo natural. Al estar en logaritmo, los coeficientes se leen como (semi)elasticidades.'},
+  b0:{name:'β₀ — constante', role:'coef', label:'Coeficiente',
+    text:'Intercepto del modelo: el nivel medio de referencia de la intensidad de carbono una vez descontados todos los demás efectos.'},
+  b1:{name:'β₁ — coeficiente de la manufactura', role:'coef', label:'El árbitro de H1',
+    text:'Mide cómo cambia la intensidad de carbono cuando cambia la participación industrial. Si β₁ > 0 y domina, perder manufactura baja la intensidad: gana H1 (efecto composición, desindustrialización espuria).'},
+  x1:{name:'ln(VAM%) — participación manufacturera', role:'reg', label:'Variable de interés (rezagada)',
+    text:'Valor agregado manufacturero como porcentaje del PIB, en logaritmo y rezagado un año. Es el termómetro del cambio estructural: cuánta industria conserva la economía.'},
+  b2:{name:'β₂ — coeficiente de la complejidad', role:'coef', label:'El árbitro de H2',
+    text:'Mide el efecto de la sofisticación productiva sobre la intensidad. Si β₂ < 0 y domina, más complejidad reduce las emisiones por unidad: gana H2 (innovación tecnológica, desacoplamiento virtuoso).'},
+  x2:{name:'ECI — Índice de Complejidad Económica', role:'reg', label:'Variable de interés (rezagada)',
+    text:'Mide cuán sofisticada y diversificada es la canasta productiva de un país (Hidalgo y Hausmann 2009). Entra en niveles —no en logaritmo— porque admite valores negativos. Rezagado un año.'},
+  g:{name:'γ′ — vector de coeficientes de control', role:'coef', label:'Coeficientes',
+    text:'Conjunto de coeficientes asociados a las variables de control. Permiten descontar otros factores para que β₁ y β₂ capturen el efecto neto del cambio estructural.'},
+  X:{name:'Xᵢ,ₜ₋₁ — vector de controles', role:'reg', label:'Cinco controles (rezagados)',
+    text:'Inversión en capital fijo, PIB per cápita y su cuadrado (Curva de Kuznets), apertura comercial, inversión extranjera directa y participación de combustibles fósiles. Aíslan canales alternativos que también mueven las emisiones.'},
+  a:{name:'αᵢ — efecto fijo de país', role:'fe', label:'Efectos fijos',
+    text:'Absorbe todo lo que es propio y constante de cada país (geografía, instituciones, dotación de recursos). Controla las diferencias estructurales permanentes entre las nueve economías.'},
+  l:{name:'λₜ — efecto fijo de año', role:'fe', label:'Efectos fijos',
+    text:'Absorbe los choques comunes a toda la región en cada año: el superciclo de las materias primas, crisis globales, la pandemia. Lo que afecta a todos por igual no contamina la estimación.'},
+  d:{name:'δᵢ·t — tendencia específica por país', role:'fe', label:'Tendencia',
+    text:'Permite que cada país tenga su propia trayectoria lineal de fondo. Evita atribuir al cambio estructural una tendencia tecnológica o de política que ya venía ocurriendo.'},
+  e:{name:'εᵢₜ — término de error', role:'fe', label:'Residuo idiosincrático',
+    text:'Lo que el modelo no explica. Sobre él se aplica la corrección de Driscoll-Kraay, robusta a la dependencia espacial entre economías que comparten el ciclo de los commodities.'}
+};
+(function(){
+  const tip=document.getElementById('eqtip');
+  const nameEl=tip.querySelector('.t-name'), roleEl=tip.querySelector('.t-role'), pEl=tip.querySelector('p');
+  function show(el){
+    const k=el.dataset.k, d=TIPS[k]; if(!d) return;
+    nameEl.textContent=d.name; roleEl.textContent=d.label; roleEl.className='t-role '+d.role; pEl.textContent=d.text;
+    tip.classList.add('show');
+    const r=el.getBoundingClientRect(); const tw=tip.offsetWidth, th=tip.offsetHeight;
+    let left=r.left+r.width/2-tw/2; left=Math.max(12,Math.min(left,window.innerWidth-tw-12));
+    let top=r.top-th-12; if(top<12) top=r.bottom+12;
+    tip.style.left=left+'px'; tip.style.top=top+'px';
+    document.querySelectorAll('.term').forEach(t=>t.classList.remove('active')); el.classList.add('active');
+  }
+  function hide(){tip.classList.remove('show'); document.querySelectorAll('.term').forEach(t=>t.classList.remove('active'));}
+  document.querySelectorAll('#equation .term').forEach(el=>{
+    el.addEventListener('mouseenter',()=>show(el));
+    el.addEventListener('mouseleave',hide);
+    el.addEventListener('click',e=>{e.stopPropagation(); tip.classList.contains('show')&&tip.previousActive===el?hide():show(el); tip.previousActive=el;});
+  });
+  document.addEventListener('click',hide);
+})();
+
+/* ---- TABS + lazy render ---- */
+const rendered={t1:false,t2:false,t3:false};
+function renderTab(id){
+  if(id==='t1'&&!rendered.t1){drawLine('y'); drawHeat(); rendered.t1=true;}
+  if(id==='t2'&&!rendered.t2){drawHyp(); rendered.t2=true;}
+  rendered[id]=true;
+  setTimeout(()=>{['lineChart','heatChart','hypChart'].forEach(g=>{const el=document.getElementById(g); if(el&&el.data) Plotly.Plots.resize(el);});},60);
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById(b.dataset.tab).classList.add('active');
+  renderTab(b.dataset.tab); if(window.__revealPane)window.__revealPane(document.getElementById(b.dataset.tab)); window.scrollTo({top:0,behavior:'smooth'});
+}));
+window.addEventListener('resize',()=>{['lineChart','heatChart','hypChart'].forEach(g=>{const el=document.getElementById(g); if(el&&el.data) Plotly.Plots.resize(el);});});
+renderTab('t1');
+</script>
+
+<script>
+/* navbar shadow on scroll */
+(function(){const nav=document.querySelector('nav.tabs');
+  const onScroll=()=>nav.classList.toggle('scrolled', window.scrollY>20);
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();})();
+/* scroll reveal: tag elements, stagger on pane activation */
+(function(){
+  const sel='.sec-head, .lead, p.body, .stats, .card, .hyp, .question, .eq-wrap, .term-legend, .method-grid, .ctrl-list li, .divider';
+  document.querySelectorAll('.tabpane').forEach(p=>p.querySelectorAll(sel).forEach(el=>el.classList.add('reveal')));
+  window.__revealPane=function(pane){
+    const els=[...pane.querySelectorAll('.reveal')];
+    els.forEach((el,i)=>{ if(el.classList.contains('in'))return;
+      setTimeout(()=>el.classList.add('in'), 40+i*55); });
+  };
+  // initial active pane
+  const a=document.querySelector('.tabpane.active'); if(a) requestAnimationFrame(()=>window.__revealPane(a));
+})();
+</script>
+</body>
+</html                                                                                                                                                                                                                                                                                                                                                                                          
